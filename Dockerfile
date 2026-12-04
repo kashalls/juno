@@ -13,7 +13,7 @@ ARG TARGETOS
 ARG TARGETARCH
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /out/juno ./cmd/juno
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Alpine's repo only keeps the latest revision of each package per release
 # branch, so pinning exact apk versions here would go stale and break the
